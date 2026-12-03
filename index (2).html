@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f6f4ec">
+	<title>Campaign for Good</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--ink: #173b32;
+			--muted: #587068;
+			--green: #2f765a;
+			--lime: #d7ed9b;
+			--paper: #f6f4ec;
+			--white: #fffefa;
+		}
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font-family: "Segoe UI", Arial, sans-serif;
+			line-height: 1.6;
+		}
+		a { color: inherit; }
+		.wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+		header { padding: 22px 0; }
+		.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+		.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+		.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--green); color: white; font-size: 19px; }
+		.links { display: flex; gap: 28px; align-items: center; }
+		.links a { color: var(--muted); font-size: .94rem; text-decoration: none; }
+		.links a:hover, .links a:focus-visible { color: var(--green); text-decoration: underline; }
+		.button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: 12px 21px; background: var(--green); color: white; font: inherit; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s; }
+		.button:hover { background: #245c45; transform: translateY(-2px); }
+		.hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 7vw, 90px); padding: 70px 0 94px; }
+		.eyebrow { margin: 0 0 14px; color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+		h1, h2, h3, p { margin-top: 0; }
+		h1 { max-width: 620px; margin-bottom: 20px; font-size: clamp(3rem, 6.5vw, 5.7rem); line-height: .99; letter-spacing: -.065em; }
+		h1 span { color: var(--green); }
+		.hero-copy { max-width: 490px; margin-bottom: 28px; color: var(--muted); font-size: 1.12rem; }
+		.hero-art { position: relative; display: grid; min-height: 390px; place-items: center; overflow: hidden; border-radius: 48% 48% 24px 24px; background: #dce9cf; }
+		.sun { position: absolute; top: 38px; right: 45px; width: 82px; height: 82px; border-radius: 50%; background: #f3cb73; }
+		.hill { position: absolute; right: -9%; bottom: -34%; width: 120%; height: 78%; border-radius: 50% 50% 0 0; background: #79a979; transform: rotate(-8deg); }
+		.hill.back { right: 35%; bottom: -43%; background: #a8c68d; transform: rotate(12deg); }
+		.plant { position: absolute; z-index: 1; bottom: 30px; left: 50%; width: 112px; height: 180px; transform: translateX(-50%); }
+		.stem { position: absolute; bottom: 0; left: 53px; width: 7px; height: 142px; border-radius: 8px; background: #316a4e; }
+		.leaf { position: absolute; width: 58px; height: 29px; border-radius: 100% 0 100% 0; background: #3d835b; }
+		.leaf.one { bottom: 85px; left: 3px; transform: rotate(18deg); }
+		.leaf.two { bottom: 111px; right: 1px; transform: rotate(76deg) scaleX(-1); }
+		.leaf.three { bottom: 48px; right: 0; transform: rotate(78deg) scaleX(-1); background: #4a9562; }
+		.leaf.four { bottom: 57px; left: 0; transform: rotate(18deg); background: #4a9562; }
+		.intro { padding: 42px 0 90px; text-align: center; }
+		.intro h2, .section-heading h2 { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.045em; }
+		.intro p { max-width: 660px; margin: auto; color: var(--muted); }
+		.causes { padding: 72px 0 88px; background: var(--white); }
+		.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
+		.section-heading p { max-width: 370px; margin-bottom: 5px; color: var(--muted); }
+		.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+		.card { padding: 28px; border: 1px solid #e8e9df; border-radius: 18px; background: #fff; }
+		.icon { display: grid; width: 48px; height: 48px; margin-bottom: 22px; place-items: center; border-radius: 14px; background: #edf4df; font-size: 23px; }
+		.card h3 { margin-bottom: 9px; font-size: 1.2rem; }
+		.card p { margin-bottom: 0; color: var(--muted); font-size: .96rem; }
+		.join { padding: 78px 0; }
+		.join-box { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: clamp(30px, 6vw, 58px); border-radius: 24px; background: var(--lime); }
+		.join-box h2 { max-width: 560px; margin-bottom: 8px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.045em; }
+		.join-box p { margin: 0; color: #46634a; }
+		footer { padding: 24px 0 32px; border-top: 1px solid #e3e3d9; color: var(--muted); font-size: .9rem; }
+		.footer-row { display: flex; justify-content: space-between; gap: 18px; }
+		@media (max-width: 760px) {
+			.links { gap: 14px; }
+			.links a:not(.button) { display: none; }
+			.hero { grid-template-columns: 1fr; padding: 48px 0 68px; }
+			.hero-art { min-height: 320px; }
+			.section-heading, .join-box { align-items: flex-start; flex-direction: column; }
+			.cards { grid-template-columns: 1fr; }
+		}
+		@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+	</style>
+</head>
+<body>
+	<header>
+		<div class="wrap nav">
+			<a class="brand" href="#home" aria-label="Campaign for Good home"><span class="brand-mark" aria-hidden="true">＋</span> Campaign for Good</a>
+			<nav class="links" aria-label="Main navigation">
+				<a href="#about">About</a>
+				<a href="#causes">Our causes</a>
+				<a class="button" href="#get-involved">Get involved</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="wrap hero" id="home">
+			<div>
+				<p class="eyebrow">A little good goes a long way</p>
+				<h1>Let’s make room for <span>good.</span></h1>
+				<p class="hero-copy">Campaign for Good brings people together to care for our communities and create a brighter, more hopeful future.</p>
+				<a class="button" href="#get-involved">Find your way to help <span aria-hidden="true">&nbsp;→</span></a>
+			</div>
+			<div class="hero-art" role="img" aria-label="A young green plant growing in a sunny landscape">
+				<div class="sun"></div><div class="hill back"></div><div class="hill"></div>
+				<div class="plant" aria-hidden="true"><div class="stem"></div><div class="leaf one"></div><div class="leaf two"></div><div class="leaf three"></div><div class="leaf four"></div></div>
+			</div>
+		</section>
+
+		<section class="wrap intro" id="about">
+			<p class="eyebrow">Good grows together</p>
+			<h2>Small actions. Real change.</h2>
+			<p>We believe a better world starts close to home. By sharing time, skills, and care, each of us can help make everyday life better for everyone.</p>
+		</section>
+
+		<section class="causes" id="causes">
+			<div class="wrap">
+				<div class="section-heading">
+					<div><p class="eyebrow">Where we focus</p><h2>Good takes many forms.</h2></div>
+					<p>Choose a cause that speaks to you. Every kind gesture helps build a stronger community.</p>
+				</div>
+				<div class="cards">
+					<article class="card"><div class="icon" aria-hidden="true">🌱</div><h3>A greener future</h3><p>Care for the places we share through local cleanups, gardens, and thoughtful everyday choices.</p></article>
+					<article class="card"><div class="icon" aria-hidden="true">🤝</div><h3>Stronger communities</h3><p>Make connections, lend a hand, and help neighbors feel seen, supported, and included.</p></article>
+					<article class="card"><div class="icon" aria-hidden="true">💛</div><h3>More kindness</h3><p>Spread compassion and encouragement in the small moments that can brighten someone’s day.</p></article>
+				</div>
+			</div>
+		</section>
+
+		<section class="wrap join" id="get-involved">
+			<div class="join-box">
+				<div><p class="eyebrow">Your good starts here</p><h2>Be part of something positive.</h2><p>Bring your ideas, your time, or simply your willingness to care.</p></div>
+				<a class="button" href="mailto:hello@campaignforgood.org">Say hello <span aria-hidden="true">&nbsp;→</span></a>
+			</div>
+		</section>
+	</main>
+
+	<footer><div class="wrap footer-row"><span>© 2025 Campaign for Good</span><span>Made for a brighter tomorrow.</span></div></footer>
+</body>
+</html>
