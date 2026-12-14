@@ -4,174 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Waste Less</title>
-<meta name="claude:search" content="A one-page awareness site called Waste Less about school lunch food waste. It shows that in some studies up to 73% of vegetables students took ended up in the trash, shares the message take what you’ll eat and eat what you take, and invites students to take a short survey and sign a pledge. Cream and green palette, big bold type.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7ebd7;
-    --ink: #2a5220;
-    --accent: #7ba82d;
-    --accent-ink: #f7ebd7;
-    --apple: #ef5f5f;
-    --leaf: #66d97f;
-    --muted: #4d6f43;
+    --bg: #f7f1e3;
+    --ink: #234a1b;
+    --muted: #54704c;
+    --rule: #c9d3b8;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #17240f;
-      --ink: #eadfc6;
-      --accent: #8dbb3a;
-      --accent-ink: #17240f;
-      --muted: #b7c7a3;
+      --bg: #141d10;
+      --ink: #e6e2cf;
+      --muted: #aab99a;
+      --rule: #34452c;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #17240f;
-    --ink: #eadfc6;
-    --accent: #8dbb3a;
-    --accent-ink: #17240f;
-    --muted: #b7c7a3;
+    --bg: #141d10;
+    --ink: #e6e2cf;
+    --muted: #aab99a;
+    --rule: #34452c;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 1.125rem;
-    line-height: 1.6;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1875rem;
+    line-height: 1.65;
   }
-  .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.5rem; }
-  section { padding: 5rem 0; }
-
-  /* Hero */
-  .hero { text-align: center; padding-top: 4rem; padding-bottom: 3rem; }
+  main { max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
   h1 {
-    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
-    font-weight: 400;
-    font-size: clamp(4rem, 17vw, 9rem);
+    font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 12vw, 5rem);
     line-height: 1;
-    letter-spacing: 0.01em;
-    margin: 0;
+    letter-spacing: -0.01em;
+    margin: 0 0 3rem;
   }
-  .lead { margin: 2rem 0 0; font-weight: 600; font-size: 1.25rem; }
-  .lead-sub { margin: 0; color: var(--muted); }
-  .big {
-    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
-    font-size: clamp(8rem, 38vw, 22rem);
-    line-height: 0.95;
-    margin: 0.5rem 0 0;
-    color: var(--ink);
-  }
-  .big-caption {
-    font-weight: 600;
-    font-size: clamp(1.25rem, 3.5vw, 1.75rem);
-    line-height: 1.35;
-    max-width: 24rem;
-    margin: 1rem auto 0;
-  }
-
-  /* Message */
-  .message { text-align: center; }
-  .message svg { width: 5.5rem; height: auto; margin-bottom: 1rem; }
-  h2 {
-    font-weight: 600;
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    line-height: 1.2;
-    margin: 0;
-  }
-  h2 span { display: block; }
-
-  /* Pledge */
-  .pledge {
-    background: var(--accent);
-    color: var(--accent-ink);
-    text-align: center;
-    border-radius: 2rem 2rem 0 0;
-  }
-  .pledge h3 {
-    font-weight: 600;
-    font-size: clamp(2rem, 6vw, 3rem);
-    line-height: 1.15;
-    margin: 0;
-  }
-  .pledge p { margin: 1rem auto 2rem; max-width: 28rem; }
-  .btn {
-    display: inline-block;
-    background: var(--accent-ink);
-    color: var(--ink);
-    font: inherit;
-    font-weight: 600;
-    text-decoration: none;
-    padding: 0.9rem 2rem;
-    border-radius: 999px;
-    transition: transform 0.15s ease;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .btn { color: var(--accent-ink); background: var(--ink); }
-  }
-  :root[data-theme="dark"] .btn { color: var(--accent-ink); background: var(--ink); }
-
-  footer {
-    background: var(--accent);
-    color: var(--accent-ink);
-    text-align: center;
-    font-size: 0.875rem;
-    padding: 0 1.5rem calc(2rem + env(safe-area-inset-bottom, 0px));
-  }
-  footer p { margin: 0 auto; max-width: 36rem; opacity: 0.9; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .btn { transition: none; }
-  }
-</style>
-</head>
-<body>
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <h1>Waste Less</h1>
-        <p class="lead">Did you know?</p>
-        <p class="lead-sub">In some school lunch studies, up to</p>
-        <p class="big" aria-label="73 percent">73%</p>
-        <p class="big-caption">of the vegetables students took ended up in the trash.</p>
-      </div>
-    </section>
-
-    <section class="message">
-      <div class="wrap">
-        <svg viewBox="0 0 100 110" aria-hidden="true">
-          <path d="M52 30c-2-12-8-20-14-24" fill="none" stroke="#14142b" stroke-width="5" stroke-linecap="round"/>
-          <path d="M52 28c4-14 18-20 32-18-2 14-14 22-32 18z" fill="#66d97f"/>
-          <path d="M50 30c-10-8-34-6-40 20-5 26 12 56 30 56 6 0 7-3 10-3s4 3 10 3c18 0 35-30 30-56-6-26-30-28-40-20z" fill="#ef5f5f"/>
-          <ellipse cx="72" cy="50" rx="6" ry="9" fill="#f7d154" transform="rotate(-15 72 50)"/>
-          <circle cx="76" cy="68" r="3.5" fill="#f7d154"/>
-        </svg>
-        <h2><span>Take what you’ll eat.</span><span>Eat what you take.</span></h2>
-      </div>
-    </section>
-
-    <section class="pledge" id="pledge">
-      <div class="wrap">
-        <h3>Scan. Survey. Pledge.</h3>
-        <p>Take our 2-minute survey and sign the pledge to waste less.</p>
-        <!-- Replace "#" with your survey link (the one your QR code points to) -->
-        <a class="btn" href="#">Take the survey</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>Source: Elnakib et al. (2021), International Journal of Environmental Research and Public Health.</p>
-  </footer>
-</body>
-</html>
+  p { margin: 0 0 1rem; }
+  .muted { color: var(--muted); }
+  .stat {
+    font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(6rem, 30vw, 12rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    margin: 0.25rem 0
