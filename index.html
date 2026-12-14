@@ -1,108 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Waste Less</title>
-<style>
-  :root {
-    --bg: #f7f1e3;
-    --ink: #234a1b;
-    --muted: #54704c;
-    --rule: #c9d3b8;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141d10;
-      --ink: #e6e2cf;
-      --muted: #aab99a;
-      --rule: #34452c;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141d10;
-    --ink: #e6e2cf;
-    --muted: #aab99a;
-    --rule: #34452c;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.1875rem;
-    line-height: 1.65;
-  }
-  main { max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
-  h1 {
-    font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-    font-weight: 800;
-    font-size: clamp(3rem, 12vw, 5rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
-    margin: 0 0 3rem;
-  }
-  p { margin: 0 0 1rem; }
-  .muted { color: var(--muted); }
-  .stat {
-    font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-    font-weight: 800;
-    font-size: clamp(6rem, 30vw, 12rem);
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-    margin: 0.25rem 0 0.75rem;
-  }
-  .claim { font-size: 1.5rem; line-height: 1.35; max-width: 26rem; }
-  hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
-  h2 { font-size: 1.5rem; font-weight: 400; line-height: 1.4; margin: 0; }
-  h3 {
-    font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-    font-size: 1.75rem;
-    font-weight: 800;
-    margin: 0 0 0.5rem;
-  }
-  .button {
-    display: inline-block;
-    margin-top: 0.75rem;
-    padding: 0.8rem 1.6rem;
-    background: var(--ink);
-    color: var(--bg);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .button:hover { text-decoration: underline; }
-  .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  footer { font-size: 0.875rem; color: var(--muted); margin-top: 3rem; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Waste Less</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-name" href="index.html">Waste Less</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="take-action.html">Take Action</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
   <main>
     <h1>Waste Less</h1>
+    <p class="lead">Waste Less is a school campaign about throwing away less lunch. Our goal is simple: help students take only what they will eat, and eat what they take.</p>
 
+    <hr>
+
+    <h2>Did you know?</h2>
     <p class="muted">In some school lunch studies, up to</p>
     <p class="stat" aria-label="73 percent">73%</p>
     <p class="claim">of the vegetables students took ended up in the trash.</p>
 
-    <hr>
+    <img src="images/lunch.png" alt="Illustration of a sandwich, an apple, and a wedge of cheese" width="493" height="334">
 
-    <h2>Take what you’ll eat.<br>Eat what you take.</h2>
-
-    <hr>
-
-    <h3>Take the survey.</h3>
-    <p>It takes about 2 minutes.</p>
-    <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSf-rlu90qG3hDdkfA6yB_koU9myRkAfMa7oIjrVahdPDgOYwA/viewform?usp=dialog" target="_blank" rel="noopener">Go to the survey</a>
-
-    <footer>
-      <p>Source: Elnakib et al. (2021), International Journal of Environmental Research and Public Health.</p>
-    </footer>
+    <h2>Take what you’ll eat. Eat what you take.</h2>
+    <p>Small choices at the lunch line add up. Learn why this matters, find ways to help, and take our short survey.</p>
+    <p>
+      <a class="button" href="about.html">Learn about the issue</a>
+      <a class="button" href="take-action.html">See how to help</a>
+    </p>
   </main>
+
+  <footer class="site-footer">
+    <p>Source for the 73% statistic: Elnakib et al. (2021), International Journal of Environmental Research and Public Health.</p>
+  </footer>
 </body>
 </html>
